@@ -1,0 +1,7 @@
+Recommended q0 seed for config/robot_spec.yaml
+analysis:
+  q0: [-1.19753262, 1.53682277, 1.70274335, -2.04203350]
+
+Score: 0.055736
+Min weighted r_parallel: 0.377152
+RMS cross-track [mm]: 2.947848

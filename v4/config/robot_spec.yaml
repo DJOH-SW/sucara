@@ -1,0 +1,189 @@
+robot:
+  name: scara_singlehand
+  gravity: [0.0, 0.0, -9.81]
+  units:
+    length: m
+    angle: rad
+    mass: kg
+    inertia: kg*m^2
+
+chain:
+  joint_order: [R1, R2, R3, R4]
+  link_order: [L1, L2, L3, H1_body]
+
+links:
+  base:
+    size: [0.16, 0.16, 0.04]
+    mass: 8.0
+    com: [0.0, 0.0, 0.0]
+    inertia: [0.05, 0.05, 0.05, 0.0, 0.0, 0.0]
+    color: [0.45, 0.45, 0.45, 1.0]
+
+  L1:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 12.05
+    com: [0.308, 0.0, 0.0]
+    inertia: [0.003, 0.02, 0.02, 0.0, 0.0, 0.0]
+    color: [0.25, 0.45, 0.85, 1.0]
+
+  L2:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 9.16
+    com: [0.289, 0.0, 0.0]
+    inertia: [0.002, 0.01, 0.01, 0.0, 0.0, 0.0]
+    color: [0.15, 0.7, 0.55, 1.0]
+
+  L3:
+    length: 0.410
+    width: 0.13
+    thickness: 0.08
+    mass: 9.05
+    com: [0.229, 0.0, 0.0]
+    inertia: [0.001, 0.003, 0.003, 0.0, 0.0, 0.0]
+    color: [0.95, 0.7, 0.2, 1.0]
+
+  H1_body:
+    length: 0.425
+    width: 0.135
+    thickness: 0.018
+    mass: 1.57
+    com: [0.149, 0.0, 0.0]
+    inertia: [0.0003, 0.0008, 0.0008, 0.0, 0.0, 0.0]
+    color: [0.9, 0.35, 0.35, 1.0]
+
+joints:
+  R1:
+    type: revolute
+    parent: base
+    child: L1
+    origin_xyz: [0.0, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit: {lower: -3.14159, upper: 3.14159, effort: 120.0, velocity: 10.0}
+
+  R2:
+    type: revolute
+    parent: L1
+    child: L2
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit: {lower: -3.14159, upper: 3.14159, effort: 100.0, velocity: 10.0}
+
+  R3:
+    type: revolute
+    parent: L2
+    child: L3
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit: {lower: -3.14159, upper: 3.14159, effort: 80.0, velocity: 12.0}
+
+  R4:
+    type: revolute
+    parent: L3
+    child: H1_body
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit: {lower: -3.14159, upper: 3.14159, effort: 50.0, velocity: 15.0}
+
+tcp:
+  name: H1_tcp
+  parent: H1_body
+  origin_xyz: [0.250, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+
+analysis:
+  active_hand: H1_tcp
+
+  # Fixed world-frame TCP task.
+  # q0 below is only the preferred joint seed / starting posture candidate.
+  # q0: [-0.7675, 0.6637, 0.9892, -0.7854]
+  q0: [-1.19753262, 1.53682277,1.70274335, -2.0420335]
+   
+
+  task_definition:
+    mode: fixed_world_poses
+
+    world_task:
+      start:
+        xyz: [0.6, 0.12, 0.0]
+
+      goal:
+        xyz: [0.9, 0.12, 0.0]
+
+      path:
+        type: line
+        duration: 0.8
+        samples: 160
+
+      orientation:
+        # start TCP yaw follows the motion direction automatically
+        start_policy: face_motion
+
+        # for a straight move, keep the same yaw at the goal
+        goal_policy: keep_start
+
+        # your previous motion used local -x as the travel direction,
+        # so keep that convention here unless your real tool forward axis is +x.
+        tcp_forward_axis: -x
+        yaw_offset: 0.0
+
+        # used only when start_policy/goal_policy == explicit
+        explicit_start_yaw: 0.0
+        explicit_goal_yaw: 0.0
+
+  ik:
+    mask: [1, 1, 0, 0, 0, 1]
+    method: sugihara
+    k: 0.03
+    kq: 0.0
+    km: 0.0
+    ilimit: 80
+    slimit: 50
+    tol: 1.0e-06
+    joint_limits: true
+
+  joint_capability:
+    response_weight: [1.0, 0.95, 0.75, 0.6]
+    acceleration_limit: [80.0, 80.0, 100.0, 120.0]
+
+  servo_model:
+    enabled: true
+    type: first_order
+    bandwidth_hz: [20.0, 18.0, 10.0, 7.0]
+    delay_s: [0.0, 0.0, 0.005, 0.01]
+
+  search:
+    n_q4_samples: 41
+    q4_centered_search: false
+    q4_half_range: 1.57079632679
+    dedup_tol: 0.0001
+    keep_top_k: 5
+    pose_tol: 1.0e-07
+    score_weights:
+      min_parallel: 0.30
+      mean_parallel: 0.15
+      mean_align: 0.15
+      cross_track_rms: 0.20
+      max_velocity_usage: 0.10
+      max_acceleration_usage: 0.05
+      max_condition: 0.05
+
+  plotting:
+    workspace_padding: 0.10
+    vel_ellipse_scale: 0.12
+    force_ellipse_scale: 0.05
+    max_ellipse_axis: 0.25
+    save_animation_gif: false
+    animation_interval_ms: 40
+
+    ellipse_trail_enabled: true
+    ellipse_trail_stride: 8
+    ellipse_trail_alpha: 0.18
+    ellipse_trail_linewidth: 1.2

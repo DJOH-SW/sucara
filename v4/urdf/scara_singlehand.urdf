@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="scara_singlehand">
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="8" />
+      <inertia ixx="0.05" iyy="0.05" izz="0.05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16 0.16 0.04" />
+      </geometry>
+      <material name="mat_base">
+        <color rgba="0.45 0.45 0.45 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16 0.16 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L1">
+    <inertial>
+      <origin xyz="0.308 0 0" rpy="0 0 0" />
+      <mass value="12.05" />
+      <inertia ixx="0.003" iyy="0.02" izz="0.02" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.15 0.08" />
+      </geometry>
+      <material name="mat_L1">
+        <color rgba="0.25 0.45 0.85 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.15 0.08" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L2">
+    <inertial>
+      <origin xyz="0.289 0 0" rpy="0 0 0" />
+      <mass value="9.16" />
+      <inertia ixx="0.002" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.15 0.08" />
+      </geometry>
+      <material name="mat_L2">
+        <color rgba="0.15 0.7 0.55 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.15 0.08" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L3">
+    <inertial>
+      <origin xyz="0.229 0 0" rpy="0 0 0" />
+      <mass value="9.05" />
+      <inertia ixx="0.001" iyy="0.003" izz="0.003" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.13 0.08" />
+      </geometry>
+      <material name="mat_L3">
+        <color rgba="0.95 0.7 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.205 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.41 0.13 0.08" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="H1_body">
+    <inertial>
+      <origin xyz="0.149 0 0" rpy="0 0 0" />
+      <mass value="1.57" />
+      <inertia ixx="0.0003" iyy="0.0008" izz="0.0008" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.2125 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.425 0.135 0.018" />
+      </geometry>
+      <material name="mat_H1_body">
+        <color rgba="0.9 0.35 0.35 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.2125 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.425 0.135 0.018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R1" type="revolute">
+    <parent link="base" />
+    <child link="L1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="120" velocity="10" />
+  </joint>
+  <joint name="R2" type="revolute">
+    <parent link="L1" />
+    <child link="L2" />
+    <origin xyz="0.41 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="10" />
+  </joint>
+  <joint name="R3" type="revolute">
+    <parent link="L2" />
+    <child link="L3" />
+    <origin xyz="0.41 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="80" velocity="12" />
+  </joint>
+  <joint name="R4" type="revolute">
+    <parent link="L3" />
+    <child link="H1_body" />
+    <origin xyz="0.41 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="15" />
+  </joint>
+  <link name="H1_tcp">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" iyy="1e-09" izz="1e-09" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="H1_tcp_fixed" type="fixed">
+    <parent link="H1_body" />
+    <child link="H1_tcp" />
+    <origin xyz="0.25 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

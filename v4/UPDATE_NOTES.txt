@@ -1,0 +1,22 @@
+World-fixed TCP task update
+===========================
+
+What changed
+------------
+1. The task is now defined in world coordinates using analysis.task_definition.world_task.start/goal.
+2. The TCP yaw can automatically face the motion direction using start_policy: face_motion.
+3. analysis.q0 is now treated as the preferred joint seed / posture candidate for the fixed world task.
+4. Start-pose search compares different joint postures for the exact same world-frame TCP path.
+5. Ellipse trail animation remains enabled in run_full_analysis.py.
+6. The planar search utilities now include the TCP offset (tcp.origin_xyz), which is critical for your current robot where H1_body length and TCP offset are different.
+
+How to use
+----------
+- Change analysis.task_definition.world_task.start.xyz and goal.xyz to the world-frame TCP points you want.
+- Keep start_policy: face_motion if you want the TCP to face the travel direction automatically.
+- If your real tool forward axis is +x instead of -x, change tcp_forward_axis to +x.
+- Run posture search first:
+      python run_start_pose_search.py
+- Copy the recommended q0 into config/robot_spec.yaml if desired.
+- Then replay the same fixed task with:
+      python run_full_analysis.py

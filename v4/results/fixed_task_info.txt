@@ -1,0 +1,11 @@
+Fixed TCP task used for posture search
+mode: fixed_world_poses
+description: Task uses absolute world-frame TCP start/goal poses
+start_tcp: x=0.60000000, y=0.12000000, yaw=0.00000000
+goal_tcp : x=0.90000000, y=0.12000000, yaw=0.00000000
+start_candidate_count: 80
+goal_family_count: 42
+start_policy: face_motion
+goal_policy: keep_start
+tcp_forward_axis: -x
+yaw_offset: 0.0
