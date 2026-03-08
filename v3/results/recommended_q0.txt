@@ -1,0 +1,7 @@
+Recommended q0 for config/robot_spec.yaml
+analysis:
+  q0: [-0.76747877, 0.66371711, 0.98915916, -0.78539750]
+
+Score: -0.377682
+Min weighted r_parallel: 0.180109
+RMS cross-track [mm]: 0.667829

@@ -1,0 +1,8 @@
+Fixed TCP task used for posture search
+mode: fixed_from_reference_q0
+description: Task is frozen from task_definition.reference_q0
+start_tcp: x=1.38525620, y=0.03269912, yaw=0.10000000
+goal_tcp : x=1.68375745, y=0.06264914, yaw=0.10000000
+start_candidate_count: 26
+goal_family_count: 0
+reference_q0: [0.35000000, -0.90000000, 0.75000000, -0.10000000]

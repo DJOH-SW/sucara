@@ -1,0 +1,155 @@
+robot:
+  name: scara_singlehand
+  gravity: [0.0, 0.0, -9.81]
+  units:
+    length: m
+    angle: rad
+    mass: kg
+    inertia: kg*m^2
+
+chain:
+  joint_order: [R1, R2, R3, R4]
+  link_order: [L1, L2, L3, H1_body]
+
+links:
+  base:
+    size: [0.160, 0.160, 0.040]
+    mass: 8.0
+    com: [0.0, 0.0, 0.0]
+    inertia: [0.050, 0.050, 0.050, 0.0, 0.0, 0.0]
+    color: [0.45, 0.45, 0.45, 1.0]
+
+  L1:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 12.05
+    com: [0.308, 0.0, 0.0]
+    inertia: [0.0030, 0.0200, 0.0200, 0.0, 0.0, 0.0]
+    color: [0.25, 0.45, 0.85, 1.0]
+
+  L2:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 9.16
+    com: [0.289, 0.0, 0.0]
+    inertia: [0.0020, 0.0100, 0.0100, 0.0, 0.0, 0.0]
+    color: [0.15, 0.70, 0.55, 1.0]
+
+  L3:
+    length: 0.410
+    width: 0.13
+    thickness: 0.08
+    mass: 9.05
+    com: [0.229, 0.0, 0.0]
+    inertia: [0.0010, 0.0030, 0.0030, 0.0, 0.0, 0.0]
+    color: [0.95, 0.70, 0.20, 1.0]
+
+  H1_body:
+    length: 0.425
+    width: 0.135
+    thickness: 0.018
+    mass: 1.57
+    com: [0.149, 0.0, 0.0]
+    inertia: [0.0003, 0.0008, 0.0008, 0.0, 0.0, 0.0]
+    color: [0.90, 0.35, 0.35, 1.0]
+
+joints:
+  R1:
+    type: revolute
+    parent: base
+    child: L1
+    origin_xyz: [0.0, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 120.0
+      velocity: 10.0
+
+  R2:
+    type: revolute
+    parent: L1
+    child: L2
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 100.0
+      velocity: 10.0
+
+  R3:
+    type: revolute
+    parent: L2
+    child: L3
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 80.0
+      velocity: 12.0
+
+  R4:
+    type: revolute
+    parent: L3
+    child: H1_body
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 50.0
+      velocity: 15.0
+
+tcp:
+  name: H1_tcp
+  parent: H1_body
+  origin_xyz: [0.250, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+
+analysis:
+  active_hand: H1_tcp
+  # q0: [0.35, -0.90, 0.75, -0.10]
+  q0: [0.67, -0.9, -0.9, 0.67]
+
+  target_delta_hand:
+    xyz: [0.3, 0.00, 0.000]
+    rpy: [0.000, 0.000, 0.174533]
+    duration: 0.80
+
+  trajectory:
+    samples: 160
+
+  ik:
+    mask: [1, 1, 0, 0, 0, 1]
+    method: sugihara
+    k: 0.03
+    kq: 0.00
+    km: 0.00
+    ilimit: 80
+    slimit: 50
+    tol: 1.0e-6
+    joint_limits: true
+
+  plotting:
+    workspace_padding: 0.10
+    vel_ellipse_scale: 0.12
+    force_ellipse_scale: 0.05
+    max_ellipse_axis: 0.25
+    save_animation_gif: false
+    animation_interval_ms: 40
+
+    ellipse_trail_enabled: true
+    ellipse_trail_stride: 8
+    ellipse_trail_alpha: 0.18
+    ellipse_trail_linewidth: 1.2
+
+    repeat_view_enabled: true
+    repeat_view_interval_ms: 40

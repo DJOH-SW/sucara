@@ -1,0 +1,44 @@
+What changed in this version
+===========================
+
+1) Fixed absolute TCP task mode
+- analysis.task_definition.mode = fixed_from_reference_q0
+- The TCP start pose is frozen from analysis.task_definition.reference_q0
+- The TCP goal pose is frozen from that start pose + analysis.target_delta_hand
+- Changing analysis.q0 no longer changes the absolute TCP task in this mode
+
+2) Start-pose search now compares postures on the same TCP task
+- run_start_pose_search.py generates multiple joint postures for the same fixed TCP start pose
+- Every candidate follows the same fixed TCP path to the same fixed TCP goal pose
+- The search output includes fixed_task_info.txt and goal-family distance
+
+3) Ellipse trail animation is included again
+- analysis.plotting.ellipse_trail_enabled: true
+- run_full_analysis.py animation now leaves velocity/force ellipse trails behind as the motion progresses
+
+Recommended run order
+=====================
+1. python run_start_pose_search.py
+2. Check results/recommended_q0.txt
+3. Copy the recommended q0 into config/robot_spec.yaml -> analysis.q0
+4. python run_full_analysis.py
+
+Important config fields
+=======================
+analysis:
+  q0: [ ... ]                       # posture actually used to run the motion
+  task_definition:
+    mode: fixed_from_reference_q0
+    reference_q0: [ ... ]           # freezes the absolute TCP start/goal task
+    goal_mode: relative_delta
+
+If you want to define the absolute TCP task directly instead, use:
+analysis:
+  task_definition:
+    mode: explicit_absolute
+    start_pose:
+      xyz: [x, y, 0.0]
+      rpy: [0.0, 0.0, yaw]
+    goal_pose:
+      xyz: [x, y, 0.0]
+      rpy: [0.0, 0.0, yaw]

@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Generate URDF",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/generate_urdf.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run Full Analysis",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_full_analysis.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run Start Pose Search",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_start_pose_search.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run MuJoCo Viewer",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_mujoco_viewer.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

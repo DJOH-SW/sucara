@@ -1,0 +1,6 @@
+numpy
+matplotlib
+PyYAML
+roboticstoolbox-python
+spatialmath-python
+mujoco
