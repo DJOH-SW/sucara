@@ -1,0 +1,20 @@
+Recommended start posture for open-loop straightness
+===================================================
+
+rank-1 score      : 0.986575
+start_x           : 0.904000000 m
+q4_const          : -0.360000000 rad
+branch            : up
+q_start           : [-1.72300307,  2.27068199, -0.08767892, -0.36      ]
+y_rms             : 1.457690 mm
+y_peak            : 2.636384 mm
+yaw_rms           : 0.157360 deg
+x_capability_mean : 0.243628
+
+Baseline q0 comparison
+----------------------
+baseline q_start   : [-1.59480143,  1.79795588,  0.68224556, -0.7854    ]
+baseline y_rms     : 1.915059 mm
+baseline y_peak    : 3.612476 mm
+baseline yaw_rms   : 0.268375 deg
+y_rms improvement  : 23.88 %

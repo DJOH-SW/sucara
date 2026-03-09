@@ -1,0 +1,171 @@
+robot:
+  name: scara_singlehand
+  gravity: [0.0, 0.0, -9.81]
+  units:
+    length: m
+    angle: rad
+    mass: kg
+    inertia: kg*m^2
+
+chain:
+  joint_order: [R1, R2, R3, R4]
+  link_order: [L1, L2, L3, H1_body]
+
+links:
+  base:
+    size: [0.16, 0.16, 0.04]
+    mass: 8.0
+    com: [0.0, 0.0, 0.0]
+    inertia: [0.05, 0.05, 0.05, 0.0, 0.0, 0.0]
+    color: [0.45, 0.45, 0.45, 1.0]
+
+  L1:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 12.05
+    com: [0.308, 0.0, 0.0]
+    inertia: [0.003, 0.02, 0.02, 0.0, 0.0, 0.0]
+    color: [0.25, 0.45, 0.85, 1.0]
+
+  L2:
+    length: 0.410
+    width: 0.15
+    thickness: 0.08
+    mass: 9.16
+    com: [0.289, 0.0, 0.0]
+    inertia: [0.002, 0.01, 0.01, 0.0, 0.0, 0.0]
+    color: [0.15, 0.7, 0.55, 1.0]
+
+  L3:
+    length: 0.410
+    width: 0.13
+    thickness: 0.08
+    mass: 9.05
+    com: [0.229, 0.0, 0.0]
+    inertia: [0.001, 0.003, 0.003, 0.0, 0.0, 0.0]
+    color: [0.95, 0.7, 0.2, 1.0]
+
+  H1_body:
+    length: 0.425
+    width: 0.135
+    thickness: 0.018
+    mass: 1.57
+    com: [0.149, 0.0, 0.0]
+    inertia: [0.0003, 0.0008, 0.0008, 0.0, 0.0, 0.0]
+    color: [0.9, 0.35, 0.35, 1.0]
+
+joints:
+  R1:
+    type: revolute
+    parent: base
+    child: L1
+    origin_xyz: [0.0, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 120.0
+      velocity: 10.0
+
+  R2:
+    type: revolute
+    parent: L1
+    child: L2
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 100.0
+      velocity: 10.0
+
+  R3:
+    type: revolute
+    parent: L2
+    child: L3
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 80.0
+      velocity: 12.0
+
+  R4:
+    type: revolute
+    parent: L3
+    child: H1_body
+    origin_xyz: [0.410, 0.0, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+    axis: [0.0, 0.0, 1.0]
+    limit:
+      lower: -3.14159
+      upper: 3.14159
+      effort: 50.0
+      velocity: 15.0
+
+tcp:
+  name: H1_tcp
+  parent: H1_body
+  origin_xyz: [0.250, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+
+analysis:
+  # Baseline measured / known good kinematic start posture.
+  # q0: [-0.7675, 0.6637, 0.9892, -0.7854]
+  q0: [-1.72300307,  2.27068199, -0.08767892, -0.36]
+
+  # New task definition: world-frame X straight line with fixed hand angle.
+  world_x_task:
+    # start_x_nominal: 0.9  
+    start_x_nominal: 0.904  
+    goal_x_absolute: 1.2
+    y_fixed: 0.015207016674203017
+    yaw_fixed: 0.1
+    duration: 0.8
+    samples: 160
+    time_law: quintic
+
+  # Search freedom: start X may shift a little, but yaw is fixed.
+  posture_search:
+    start_x_offsets: [-0.004, -0.002, 0.0, 0.002, 0.004]
+    q4_scan_min: -2.4
+    q4_scan_max: 2.4
+    n_q4_samples: 121
+    elbow_branches: ["down", "up"]
+    keep_top_k: 6
+    pose_tol: 1.0e-7
+    # Score is computed after candidate-wise min-max normalization.
+    score_weights:
+      x_capability_min: 0.22
+      x_capability_mean: 0.10
+      y_rms: 0.25
+      y_peak: 0.14
+      yaw_rms: 0.12
+      leakage_proxy: 0.08
+      weak_joint_burden: 0.06
+      joint_usage_peak: 0.03
+
+  joint_capability:
+    # Higher means "more trustworthy". This is turned into a penalty weight internally.
+    response_weight: [1.0, 0.95, 0.75, 0.60]
+    acceleration_limit: [80.0, 80.0, 100.0, 120.0]
+
+  servo_model:
+    enabled: true
+    type: first_order_with_delay
+    bandwidth_hz: [20.0, 18.0, 10.0, 7.0]
+    delay_s: [0.0, 0.0, 0.005, 0.010]
+
+  plotting:
+    workspace_padding: 0.12
+    save_animation_gif: false
+    animation_interval_ms: 40
+    ellipse_trail_enabled: true
+    ellipse_trail_stride: 8
+    ellipse_trail_alpha: 0.15
+    ellipse_trail_linewidth: 1.0
